@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relseed — privacy-safe synthetic test data</title>
+  <meta name="description" content="Generate privacy-safe synthetic test data from a YAML or JSON schema. Emails use example.com. Phones use the 555-01xx fictional range.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">
+        <h1>Relseed</h1>
+        <p class="tag">Privacy-safe synthetic test data</p>
+        <p class="lead">
+          Paste a small schema, pick a seed, and get related tables of invented rows.
+          Names, emails and phones are generated — never copied from a real file.
+          Every email lands on a reserved <code>example.com</code> domain, and every
+          phone number uses the fictional 555-01xx style range.
+        </p>
+      </div>
+      <nav class="links">
+        <a href="https://github.com/shaikbasha1437/relseed">GitHub</a>
+        <a href="https://github.com/shaikbasha1437/relseed/blob/main/README.md">Quick start</a>
+        <a href="https://github.com/shaikbasha1437/relseed/blob/main/examples/shop.yaml">Example schema</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="schema-heading">
+        <h2 id="schema-heading">Schema</h2>
+        <div class="controls">
+          <label class="field">Format
+            <select id="format" aria-label="Schema format">
+              <option value="yaml">YAML</option>
+              <option value="json">JSON</option>
+            </select>
+          </label>
+          <label class="field">Seed
+            <input id="seed" type="number" value="42" aria-label="Random seed">
+          </label>
+        </div>
+        <label class="field" for="schema">Schema text</label>
+        <textarea id="schema" spellcheck="false" aria-label="Schema editor"></textarea>
+        <div class="actions">
+          <button type="button" class="primary" id="generate">Generate rows</button>
+          <button type="button" class="ghost" id="load-example">Load example schema</button>
+        </div>
+        <p class="status" id="schema-status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Sample rows</h2>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Generated tables"></div>
+        <div class="table-wrap" id="table-wrap">
+          <p class="status">Generate a schema to preview rows here.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="ghost" id="download-csv" disabled>Download CSV</button>
+          <button type="button" class="ghost" id="download-jsonl" disabled>Download JSON Lines</button>
+          <button type="button" class="ghost" id="run-check" disabled>Run leak check</button>
+        </div>
+        <p class="status" id="preview-status" role="status"></p>
+      </section>
+    </div>
+
+    <section class="safety" aria-label="How values stay fake">
+      <article>
+        <h3>Reserved emails</h3>
+        <p>Generated mailboxes always use <code>example.com</code>, <code>example.org</code> or <code>example.net</code>, the domains reserved for documentation and examples.</p>
+      </article>
+      <article>
+        <h3>Fictional phones</h3>
+        <p>Numbers are built in the unassigned 555 area code with a 01x exchange, in 555-01xx style — they cannot be assigned to a real subscriber.</p>
+      </article>
+      <article>
+        <h3>Leak check</h3>
+        <p>The Python command <code>relseed check</code> flags output rows that match a source file, or that contain a real-looking email, phone, Social Security number, payment card or public IP address. This page runs the same pattern checks in the browser.</p>
+      </article>
+    </section>
+
+    <footer>
+      Relseed is open source under the MIT license. This page runs entirely in your browser; the schema never leaves the machine.
+    </footer>
+  </div>
+  <script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# A small shop: customers, products, orders and line items.
+version: 1
+seed: 42
+tables:
+  customers:
+    rows: 8
+    fields:
+      id:
+        type: id
+      name:
+        type: name
+      email:
+        type: email
+        unique: true
+      phone:
+        type: phone
+        nullable: 0.125
+      status:
+        type: enum
+        values: [active, paused, closed]
+        weights: [0.7, 0.2, 0.1]
+      signup_date:
+        type: date
+        min: 2022-01-01
+        max: 2026-11-30
+  products:
+    rows: 6
+    fields:
+      id:
+        type: id
+      sku:
+        type: string
+        unique: true
+        min_length: 8
+        max_length: 8
+      name:
+        type: string
+        min_length: 12
+        max_length: 24
+      price:
+        type: decimal
+        min: 4.99
+        max: 89.99
+        precision: 2
+  orders:
+    rows: 12
+    fields:
+      id:
+        type: id
+      customer_id:
+        type: fk
+        table: customers
+        field: id
+      ordered_at:
+        type: datetime
+        min: 2024-01-01
+        max: 2026-11-30
+      total:
+        type: decimal
+        min: 9.99
+        max: 249.99
+        precision: 2
+  order_items:
+    rows: 20
+    fields:
+      id:
+        type: id
+      order_id:
+        type: fk
+        table: orders
+        field: id
+      product_id:
+        type: fk
+        table: products
+        field: id
+      quantity:
+        type: int
+        min: 1
+        max: 5
