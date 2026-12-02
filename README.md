@@ -1,5 +1,7 @@
 # Relseed
 
+[![PyPI](https://img.shields.io/pypi/v/relseed)](https://pypi.org/project/relseed/)
+
 Privacy-safe synthetic test data for QA and data engineering.
 
 Relseed builds related tables from a YAML or JSON schema, or infers a schema from a CSV without copying personal values. Generation is deterministic when you set a seed. Emails always use reserved `example.com` domains, phone numbers stay in the fictional 555-01xx style range, and a leak check flags output that matches a source row or looks like real PII.
@@ -8,11 +10,17 @@ Relseed builds related tables from a YAML or JSON schema, or infers a schema fro
 
 ## Install
 
-Python 3.9 or newer is required. Until a PyPI release is published, install from the repository:
+Python 3.9 or newer is required.
+
+```sh
+pip install relseed
+pip install "relseed[parquet]"   # optional Parquet support
+```
+
+To install from the repository instead:
 
 ```sh
 pip install git+https://github.com/shaikbasha1437/relseed.git
-pip install "relseed[parquet] @ git+https://github.com/shaikbasha1437/relseed.git"   # optional Parquet support
 ```
 
 From a checkout:
